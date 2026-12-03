@@ -6,13 +6,16 @@ import routes from './routes/index.js';
 
 const app = express();
 const port = Number(process.env.APP_PORT || 3000);
-const frontendOrigin = process.env.FRONTEND_ORIGIN || 'http://localhost:7800';
+const frontendOrigins = [
+  process.env.FRONTEND_ORIGIN || 'http://localhost:7800',
+  'https://host-49a3e8.ns.vps.co.ve',
+];
 
 if (!Number.isInteger(port) || port < 1 || port > 65535) {
   throw new Error('APP_PORT debe ser un puerto válido entre 1 y 65535.');
 }
 
-app.use(cors({ origin: frontendOrigin, credentials: true }));
+app.use(cors({ origin: frontendOrigins, credentials: true }));
 app.use(express.json({ limit: '12mb' }));
 app.use('/api', routes);
 app.get('/health', (_request, response) => {
